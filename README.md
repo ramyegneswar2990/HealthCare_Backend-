@@ -14,13 +14,33 @@ A RESTful API for managing patients, doctors, and their relationships in a healt
 
 ## Tech Stack
 
-- Node.js
+### Backend
+- Node.js (v14+)
 - Express.js
-- PostgreSQL
-- Sequelize ORM
-- JWT for authentication
-- Bcrypt for password hashing
-- Dotenv for environment variables
+
+### Database
+- **PostgreSQL** (v10+)
+  - Robust, open-source relational database
+  - ACID compliant
+  - Handles complex queries and relationships efficiently
+  - Scalable for growing healthcare data
+
+### ORM
+- **Sequelize** (v6+)
+  - Promise-based Node.js ORM
+  - Supports PostgreSQL, MySQL, SQLite, and more
+  - Provides easy database migrations and model associations
+
+### Authentication & Security
+- JWT (JSON Web Tokens) for stateless authentication
+- Bcrypt for password hashing and verification
+- Role-based access control (RBAC)
+- Environment variables for sensitive configuration
+
+### Development Tools
+- Dotenv for environment management
+- Nodemon for development server reloading
+- PostgreSQL CLI for database management
 
 ## API Endpoints
 
@@ -28,6 +48,7 @@ A RESTful API for managing patients, doctors, and their relationships in a healt
 - `POST /api/auth/register` - Register a new user
 - `POST /api/auth/login` - Login user and get JWT token
 - `GET /api/auth/me` - Get current user profile
+<img width="1437" height="844" alt="Screenshot 2025-10-14 122958" src="https://github.com/user-attachments/assets/962a381a-7ea7-4c00-add5-31ee591e25da" />
 
 ### Patients
 - `GET /api/patients` - Get all patients for the authenticated user
@@ -35,6 +56,7 @@ A RESTful API for managing patients, doctors, and their relationships in a healt
 - `POST /api/patients` - Create a new patient
 - `PUT /api/patients/:id` - Update a patient
 - `DELETE /api/patients/:id` - Delete a patient
+  <img width="819" height="846" alt="Screenshot 2025-10-14 230833" src="https://github.com/user-attachments/assets/55dd17cf-6023-4315-9283-3bab6557f7d7" />
 
 ### Doctors
 - `GET /api/doctors` - Get all doctors
@@ -42,40 +64,86 @@ A RESTful API for managing patients, doctors, and their relationships in a healt
 - `POST /api/doctors` - Create a new doctor (Admin only)
 - `PUT /api/doctors/:id` - Update a doctor
 - `DELETE /api/doctors/:id` - Delete a doctor (Admin only)
+ <img width="1068" height="788" alt="Screenshot 2025-10-14 230918" src="https://github.com/user-attachments/assets/41846a0f-003f-400b-b987-30a3ff659dcb" />
+
 
 ### Mappings
 - `POST /api/mappings` - Assign a doctor to a patient
 - `GET /api/mappings` - Get all patient-doctor mappings
 - `GET /api/mappings/:patientId` - Get all doctors for a specific patient
 - `DELETE /api/mappings/:id` - Remove a doctor from a patient
+<img width="933" height="836" alt="image" src="https://github.com/user-attachments/assets/b5020745-838e-49d4-bf26-9a9a7836fd94" />
+
+## Screenshots
+
+### User Authentication
+![Authentication API](https://github.com/user-attachments/assets/962a381a-7ea7-4c00-add5-31ee591e25da)
+
+### Patient Management
+![Patient Management](https://github.com/user-attachments/assets/55dd17cf-6023-4315-9283-3bab6557f7d7)
+
+### Doctor Management
+![Doctor Management](https://github.com/user-attachments/assets/41846a0f-003f-400b-b987-30a3ff659dcb)
 
 ## Setup Instructions
 
 1. **Prerequisites**
-   - Node.js (v14 or later)
-   - PostgreSQL (v10 or later)
+   - Node.js (v14 or later) - [Download Node.js](https://nodejs.org/)
+   - PostgreSQL (v10 or later) - [Download PostgreSQL](https://www.postgresql.org/download/)
    - npm or yarn
+   - PostgreSQL client (like pgAdmin, DBeaver, or psql CLI)
 
-2. **Install Dependencies**
+2. **PostgreSQL Database Setup**
+   - Install PostgreSQL if not already installed
+   - Open psql or your preferred PostgreSQL client
+   - Create a new database and user:
+     ```sql
+     -- Connect to PostgreSQL
+     psql -U postgres
+     
+     -- Create database
+     CREATE DATABASE healthcare_db;
+     
+       -- Create user with password (replace 'your_password' with a strong password)
+     CREATE USER healthcare_user WITH PASSWORD 'your_secure_password';
+     
+     -- Grant privileges
+     GRANT ALL PRIVILEGES ON DATABASE healthcare_db TO healthcare_user;
+     \c healthcare_db
+     GRANT ALL ON SCHEMA public TO healthcare_user;
+     ```
+   - Verify the database is accessible:
+     ```bash
+     psql -h localhost -U healthcare_user -d healthcare_db
+     ```
+
+3. **Install Dependencies**
    ```bash
    npm install
    ```
 
-3. **Environment Variables**
-   Create a `.env` file in the root directory with the following variables:
+4. **Environment Variables**
+   Create a `.env` file in the root directory with your PostgreSQL credentials:
    ```
+   # Database Configuration
    DB_HOST=localhost
-   DB_USER=your_db_username
-   DB_PASS=your_db_password
+   DB_USER=healthcare_user
+   DB_PASS=your_secure_password
    DB_NAME=healthcare_db
-   JWT_SECRET=your_jwt_secret_key
+   
+   # JWT Configuration
+   JWT_SECRET=your_secure_jwt_secret_key
    JWT_EXPIRES_IN=24h
+   
+   # Server Configuration
    PORT=3000
+   NODE_ENV=development
    ```
 
-4. **Database Setup**
-   - Create a new PostgreSQL database named `healthcare_db`
-   - Update the database credentials in the `.env` file
+5. **Database Migrations**
+   The application uses Sequelize's sync feature which will automatically create all tables on startup.
+   - Tables will be created with proper relationships
+   - Initial data can be seeded if configured
 
 5. **Run Migrations**
    The application will automatically create the necessary tables on startup.
