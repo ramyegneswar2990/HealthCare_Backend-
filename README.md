@@ -75,16 +75,17 @@ A RESTful API for managing patients, doctors, and their relationships in a healt
 <img width="933" height="836" alt="image" src="https://github.com/user-attachments/assets/b5020745-838e-49d4-bf26-9a9a7836fd94" />
 
 ## Screenshots
-##PostgreSQL Outputs:
-  ###users:
-    <img width="953" height="153" alt="Screenshot 2025-10-14 232134" src="https://github.com/user-attachments/assets/84cb7913-e514-4592-a6dd-264c9cd85e74" />
-    
- ###Doctor with Patient Mappings: 
-    <img width="727" height="245" alt="Screenshot 2025-10-14 232156" src="https://github.com/user-attachments/assets/b14d667d-ce5e-45b0-b48b-a92425299ecb" />
 
-###Doctors Lists:
-    <img width="556" height="241" alt="Screenshot 2025-10-14 232214" src="https://github.com/user-attachments/assets/0d195ba9-a054-4c85-825b-ac9a3f3cb4eb" />
+## Database Schema & Outputs
 
+### Users Table
+![Users Table](https://github.com/user-attachments/assets/84cb7913-e514-4592-a6dd-264c9cd85e74)
+
+### Doctor-Patient Mappings
+![Doctor-Patient Mappings](https://github.com/user-attachments/assets/b14d667d-ce5e-45b0-b48b-a92425299ecb)
+
+### Doctors List
+![Doctors List](https://github.com/user-attachments/assets/0d195ba9-a054-4c85-825b-ac9a3f3cb4eb)
 
 ## Setup Instructions
 
